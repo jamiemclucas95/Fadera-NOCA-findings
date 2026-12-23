@@ -1,17 +1,17 @@
-# Fadera / NOCA contribution candidates
+# Fadera / NOCA
 
-Standalone reference examples adapted from inspected Fadera Phase 10 architecture, not upstream patches.
+Engineering notes and source references from integrating NOCA into a music production application.
 
-- [#101](https://github.com/NVIDIA/NOCA/issues/101): `windows.py` demonstrates native HWND discovery without desktop UIA sibling walking. It does not preserve UIA root parity, implement cloaking checks, or provide an application allowlist. Validate these before integration. Windows execution has not been tested here.
-- [#120](https://github.com/NVIDIA/NOCA/issues/120) and [#87](https://github.com/NVIDIA/NOCA/issues/87): `recovery.py` distinguishes verified results, confirmed pre-write rejection, stale pre-write observations and uncertain writes. Never infer pre-write rejection from HTTP status alone; require a controller contract. The example does not implement actual retries, state reconciliation or approval handling.
-- [#97](https://github.com/NVIDIA/NOCA/issues/97): future observation-only MCP adapter; not included.
-- [#134](https://github.com/NVIDIA/NOCA/issues/134): future streaming adapter contribution; not included. Relevant design: authenticated sessions, explicit turn boundaries, cancellation, credential-safe logging, and no speculative output admitted as commands. These do not solve pre-encoder redaction.
+| Area | Source | NOCA issue |
+| --- | --- | --- |
+| Windows enumeration and capture | [visual backend](phase10/visual_backend.py), [minimal example](windows.py) | [#101](https://github.com/NVIDIA/NOCA/issues/101) |
+| Action recovery | [execution loop](phase10/execution_loop.py), [fallback strategy](phase10/fallback_strategy.py) | [#120](https://github.com/NVIDIA/NOCA/issues/120), [#87](https://github.com/NVIDIA/NOCA/issues/87) |
+| Scoped observation | [visual reader](phase10/visual_read.py) | [#97](https://github.com/NVIDIA/NOCA/issues/97), [#134](https://github.com/NVIDIA/NOCA/issues/134) |
+| Streaming and turn isolation | [Gemini adapter](phase10/gateway/gemini_live.py) | [#134](https://github.com/NVIDIA/NOCA/issues/134) |
+| Display scaling | [HiDPI geometry](phase10/hidpi_coords.py) | [#134](https://github.com/NVIDIA/NOCA/issues/134) |
 
-## Tests
-Run `python -m unittest -v`. The four tests cover only the reference recovery mapping.
+The [source notes](phase10/README.md) describe dependencies and limitations. These are reference implementations, not upstream patches. Windows runtime validation and comparative benchmarks are pending. The small recovery example can be checked with `python -m unittest -v`.
 
-## Benchmark proposal
-On Windows, compare native enumeration and existing UIA enumeration on the same desktop, recording cold/warm p50/p95, root-set parity and failures. No benchmark claims are made by this package.
+## License
 
-## Publication
-No license has been selected. No private credentials or raw Fadera source are included.
+[Apache 2.0](LICENSE).
